@@ -1,17 +1,17 @@
 ---
-title: BullModel Live LLM Pricing & Speed Benchmarks
+title: BullModel Live LLM Pricing & Benchmarks
 emoji: 🐂
 colorFrom: green
-colorTo: slate
+colorTo: gray
 sdk: static
 pinned: false
 license: mit
-short_description: Compare live AI model pricing, prompt cache savings, and tok/s speed across 240+ LLMs.
+short_description: Compare 220+ AI model prices, cache savings & tok/s speeds
 ---
 
 # BullModel Live AI Pricing & Benchmark Explorer
 
-Zero-cold-start interactive explorer for comparing live input/output pricing, prompt-cache rates, streaming speed (`tok/s`), time-to-first-token (`TTFT`), and `$1` token budgets across **240+ AI models** (Claude, GPT, Gemini, DeepSeek, Grok, Qwen).
+Zero-cold-start interactive explorer for comparing live input/output pricing, prompt-cache rates, streaming speed (`tok/s`), time-to-first-token (`TTFT`), and `$1` token budgets across **220+ AI models** (Claude, GPT, Gemini, DeepSeek, Grok, Qwen).
 
 - **Live Feed**: Fetches public `https://www.bullmodel.com/assets/price-compare.json` and falls back to the bundled `snapshot.json` when offline or sandboxed.
 - **Zero Auth Required**: Compare models and generate CLI / Python SDK setups without entering an API key.
