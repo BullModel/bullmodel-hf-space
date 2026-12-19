@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>BullModel — Live LLM Pricing &amp; Speed Benchmarks</title>
+  <meta name="description" content="Compare real-time input/output token pricing, prompt-cache rates, tok/s throughput, and latency across 240+ AI models.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#catalog" class="skip-link">Skip to model comparison table</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">BM</span>
+        <div>
+          <h1>BullModel Live AI Pricing &amp; Benchmarks</h1>
+          <p id="feed-badge" class="feed-badge">Loading live pricing catalog…</p>
+        </div>
+      </div>
+
+      <nav class="header-links" aria-label="External BullModel tools">
+        <a href="https://www.bullmodel.com/compare/" target="_blank" rel="noopener noreferrer" class="btn-secondary">Full Matrix ↗</a>
+        <a href="https://www.bullmodel.com/console/sign-in" target="_blank" rel="noopener noreferrer" class="btn-primary">Get API Key ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="Catalog highlights">
+      <article class="kpi-card">
+        <span class="kpi-label">Live Models</span>
+        <strong id="kpi-count" class="kpi-value">--</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Top Discount</span>
+        <strong id="kpi-discount" class="kpi-value">--</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Peak Measured Speed</span>
+        <strong id="kpi-speed" class="kpi-value">--</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Lowest Input Rate</span>
+        <strong id="kpi-lowest" class="kpi-value">--</strong>
+      </article>
+    </section>
+
+    <section class="workspace-grid">
+      <section class="panel table-panel" id="catalog" tabindex="-1" aria-label="Interactive pricing table">
+        <div class="toolbar">
+          <div class="toolbar-field grow">
+            <label for="search-input">Search models or providers</label>
+            <input type="search" id="search-input" placeholder="claude, gpt-5, deepseek, gemini, qwen…" autocomplete="off" spellcheck="false">
+          </div>
+
+          <div class="toolbar-field">
+            <label for="provider-select">Provider</label>
+            <select id="provider-select">
+              <option value="all">All providers</option>
+            </select>
+          </div>
+
+          <div class="toolbar-field">
+            <label for="sort-select">Sort by</label>
+            <select id="sort-select">
+              <option value="discount">Highest Discount %</option>
+              <option value="price-in">Lowest Input $/1M</option>
+              <option value="price-out">Lowest Output $/1M</option>
+              <option value="speed">Fastest Speed (tok/s)</option>
+              <option value="ttft">Lowest Latency (TTFT)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="budget-bar">
+          <div class="budget-group" role="group" aria-label="Budget simulator tier">
+            <span class="budget-title">Budget simulator:</span>
+            <button type="button" class="pill-btn" data-budget="1" aria-pressed="true">$1</button>
+            <button type="button" class="pill-btn" data-budget="5" aria-pressed="false">$5</button>
+            <button type="button" class="pill-btn" data-budget="20" aria-pressed="false">$20</button>
+            <button type="button" class="pill-btn" data-budget="100" aria-pressed="false">$100</button>
+          </div>
+
+          <label class="cache-check">
+            <input type="checkbox" id="cache-toggle">
+            <span>Apply prompt-cache input rate</span>
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table class="price-table">
+            <caption class="visually-hidden">Real-time AI model pricing and speed comparison</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model ID</th>
+                <th scope="col">Provider</th>
+                <th scope="col">Disc</th>
+                <th scope="col" id="col-input-rate">In / 1M</th>
+                <th scope="col">Out / 1M</th>
+                <th scope="col">Speed</th>
+                <th scope="col">TTFT</th>
+                <th scope="col" id="col-budget-rate">Tokens / $1</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="panel snippet-panel" aria-labelledby="setup-title">
+        <div class="snippet-header">
+          <div>
+            <span class="snippet-kicker">Instant Integration</span>
+            <h2 id="setup-title">claude-sonnet-4.6</h2>
+          </div>
+          <span id="selected-summary" class="selected-summary">Select a row</span>
+        </div>
+
+        <div class="tab-row" role="tablist" aria-label="Client setup target">
+          <button type="button" class="tab-btn" role="tab" data-target="claude" aria-selected="true">Claude</button>
+          <button type="button" class="tab-btn" role="tab" data-target="codex" aria-selected="false">Codex</button>
+          <button type="button" class="tab-btn" role="tab" data-target="python" aria-selected="false">Python</button>
+          <button type="button" class="tab-btn" role="tab" data-target="curl" aria-selected="false">cURL</button>
+        </div>
+
+        <pre class="code-box"><code id="snippet-code"></code></pre>
+
+        <div class="snippet-actions">
+          <button type="button" id="copy-snippet-btn" class="btn-primary">Copy Snippet</button>
+          <a href="https://www.bullmodel.com/benchmarks/" target="_blank" rel="noopener noreferrer" class="btn-secondary">Benchmarks ↗</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Data synced from public BullModel price comparison feed. No tracking, cookies, or API keys required here.</span>
+    <div class="footer-links">
+      <a href="https://github.com/BullModel/bullmodel-mcp" target="_blank" rel="noopener noreferrer">MCP Server ↗</a>
+      <a href="https://www.bullmodel.com/privacy/" target="_blank" rel="noopener noreferrer">Privacy ↗</a>
+    </div>
+  </footer>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
